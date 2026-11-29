@@ -1,0 +1,665 @@
+{
+ "_note": "Hand overrides cleared 27 Nov 2026 (owner: everything from ETV). Backup: share-out/gp-overrides-backup-2026-11-27.json",
+ "rows": [
+  {
+   "d": "east-godavari",
+   "m": "devarapalli",
+   "en": "Gowripatnam",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "east-godavari",
+   "m": "devarapalli",
+   "en": "Kurukuru",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "east-godavari",
+   "m": "rangampeta",
+   "en": "S.T.Rajapuram",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "ntr",
+   "m": "nandigama",
+   "en": "Gollamudi",
+   "side": "K",
+   "party": "TDP",
+   "margin": 1009
+  },
+  {
+   "d": "krishna",
+   "m": "pamarru",
+   "en": "Nimmakuru",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "tirupati",
+   "m": "balayapalli",
+   "en": "Hastakaveri",
+   "side": "K",
+   "party": "TDP",
+   "margin": 72
+  },
+  {
+   "d": "ntr",
+   "m": "veerullapadu",
+   "en": "Peddapuram",
+   "side": "K",
+   "party": "TDP",
+   "note": "TDP rebel won; counted as TDP for now, owner may change to Others"
+  },
+  {
+   "d": "kadapa",
+   "m": "chakrayapet",
+   "en": "Gandikovvur",
+   "side": "Y",
+   "party": "YSRCP",
+   "winner": "షేక్ ఖాదర్బి",
+   "margin": 432,
+   "note": "owner verified (Shivudu)"
+  },
+  {
+   "d": "krishna",
+   "m": "kankipadu",
+   "en": "Jagannadhapuram",
+   "side": "K",
+   "party": "TDP",
+   "margin": 320
+  },
+  {
+   "d": "chittoor",
+   "m": "vijayapuram",
+   "en": "Samireddy Kandrika",
+   "side": "K",
+   "party": "TDP",
+   "winner": "నందిని",
+   "margin": 151,
+   "force": true,
+   "note": "owner: TDP supporter won by 151; ETV has Others/TDP rebel"
+  },
+  {
+   "d": "nellore",
+   "m": "atmakur",
+   "en": "Pamidipadu",
+   "side": "K",
+   "party": "TDP",
+   "winner": "చెరుకూరు ధనమ్మ",
+   "margin": 109,
+   "force": true,
+   "note": "owner: TDP won by 109; ETV has YSRCP"
+  },
+  {
+   "d": "tirupati",
+   "m": "vadamalapeta",
+   "en": "Lakshmammakandriga",
+   "side": "K",
+   "party": "TDP",
+   "winner": "యామిని"
+  },
+  {
+   "d": "tirupati",
+   "m": "vadamalapeta",
+   "en": "Narayanapuram",
+   "side": "K",
+   "party": "TDP",
+   "winner": "కృష్ణవేణి"
+  },
+  {
+   "d": "tirupati",
+   "m": "vadamalapeta",
+   "en": "Thirumandyam",
+   "side": "K",
+   "party": "TDP",
+   "winner": "నందిని ప్రియ"
+  },
+  {
+   "d": "nellore",
+   "m": "atmakur",
+   "en": "Vennawada",
+   "side": "K",
+   "party": "JSP",
+   "winner": "దిశంచెర్ల రాజేష్‍",
+   "force": true,
+   "note": "owner: Jana Sena supported; ETV has Independent"
+  },
+  {
+   "d": "guntur",
+   "m": "kollipara",
+   "en": "Davuluru",
+   "side": "K",
+   "party": "TDP",
+   "margin": 320,
+   "note": "owner: Kollipara for now; may be Kankipadu"
+  },
+  {
+   "d": "palnadu",
+   "m": "bellamkonda",
+   "en": "Gangireddipalem",
+   "side": "K",
+   "party": "JSP",
+   "winner": "చెన్నయ్య పెండ్రాతి",
+   "margin": 187,
+   "force": true,
+   "note": "owner: Jana Sena supported; ETV has Independent"
+  },
+  {
+   "d": "krishna",
+   "m": "penamaluru",
+   "en": "Penamaluru",
+   "side": "K",
+   "party": "TDP",
+   "winner": "కోయ ఆనంద్ ప్రసాద్",
+   "note": "owner: consider TDP winning"
+  },
+  {
+   "d": "krishna",
+   "m": "pamidimukkala",
+   "en": "Tadanki",
+   "side": "K",
+   "party": "TDP",
+   "winner": "జక్కా విజయలక్ష్మి",
+   "margin": 960
+  },
+  {
+   "d": "east-godavari",
+   "m": "kapileswarapuram",
+   "en": "Vadlamuru",
+   "side": "Y",
+   "party": "YSRCP",
+   "margin": 58,
+   "note": "owner verified; wards TDP 8, YCP 2"
+  },
+  {
+   "d": "kakinada",
+   "m": "gandepalle",
+   "en": "Uppalapadu",
+   "side": "K",
+   "party": "JSP",
+   "winner": "మేడిబోయిన మమత",
+   "margin": 788,
+   "note": "owner verified; 10/10 wards"
+  },
+  {
+   "d": "ntr",
+   "m": "jaggayyapeta",
+   "en": "Gowravaram",
+   "side": "K",
+   "party": "TDP",
+   "winner": "ముత్తవరపు వెంకటేష్",
+   "margin": 346
+  },
+  {
+   "d": "dr-b-r-ambedkar-konaseema",
+   "m": "atreyapuram",
+   "en": "Ryali",
+   "side": "K",
+   "party": "JSP",
+   "winner": "మద్దూరి రామకృష్ణ",
+   "margin": 700,
+   "note": "won against TDP rebel"
+  },
+  {
+   "d": "sri-sathya-sai",
+   "m": "kadiri",
+   "en": "Kadiri Bramhana Palli",
+   "side": "K",
+   "party": "TDP",
+   "winner": "బి. చిన్న నాయుడు",
+   "margin": 424,
+   "force": true,
+   "note": "owner: winner name per poster (ETV has B.Reddappa)"
+  },
+  {
+   "d": "tirupati",
+   "m": "vakadu",
+   "en": "Duggaraja Patnam",
+   "side": "K",
+   "party": "TDP",
+   "winner": "ఆవుల దీపిక",
+   "margin": 591
+  },
+  {
+   "d": "chittoor",
+   "m": "puthalapattu",
+   "en": "Baitapalle",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "eluru",
+   "m": "mudinepalle",
+   "en": "Guraja",
+   "side": "Y",
+   "party": "YSRCP",
+   "winner": "మేడూరి భాగ్యలక్ష్మి",
+   "force": true,
+   "note": "owner corrected: YCP (earlier said TDP)"
+  },
+  {
+   "d": "chittoor",
+   "m": "puthalapattu",
+   "en": "Puthalapattu",
+   "side": "K",
+   "party": "TDP",
+   "winner": "గుంటూరు మురళి"
+  },
+  {
+   "d": "krishna",
+   "m": "penamaluru",
+   "en": "Gosala",
+   "side": "K",
+   "party": "TDP",
+   "margin": 1503
+  },
+  {
+   "d": "palnadu",
+   "m": "muppalla",
+   "en": "Dammalapadu",
+   "side": "Y",
+   "party": "YSRCP",
+   "winner": " ",
+   "force": true,
+   "note": "VERIFY LATER: owner says YCP won; ETV has TDP (Kallam Padmavathi). Winner name blank until verified"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Gavinivaripalem",
+   "side": "K",
+   "party": "TDP",
+   "winner": "గవిని నాగేశ్వరరావు",
+   "margin": 598
+  },
+  {
+   "d": "bapatla",
+   "m": "vetapalem",
+   "en": "Papayapalem",
+   "side": "O",
+   "party": "TDP REBEL",
+   "force": true,
+   "note": "owner: TDP rebel won (ETV: Independent)"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Vijayanagar Colony",
+   "side": "O",
+   "party": "BSP",
+   "winner": "రవికుమార్",
+   "force": true,
+   "note": "owner: BSP-supported Ravikumar (ETV: Independent G.Bhagyamma)"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Burlavaripalem",
+   "side": "K",
+   "party": "TDP",
+   "winner": "రాధా కృష్ణ మూర్తి"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "R.K.Puram",
+   "side": "Y",
+   "party": "YSRCP",
+   "winner": "గుర్రం అంకయ్య భార్య",
+   "force": true,
+   "note": "owner: YCP, wife of Gurram Ankayya (ETV: Independent)"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Kavurivaripalem",
+   "side": "Y",
+   "party": "YSRCP"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Devinuthala",
+   "side": "K",
+   "party": "TDP",
+   "winner": "వల్లు దుర్గ",
+   "margin": 90,
+   "note": "owner confirmed TDP"
+  },
+  {
+   "d": "bapatla",
+   "m": "vetapalem",
+   "en": "Desaipeta",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Devangapuri",
+   "side": "K",
+   "party": "TDP"
+  },
+  {
+   "d": "eluru",
+   "m": "mudinepalle",
+   "en": "Vadali",
+   "side": "O",
+   "party": "INDEPENDENT",
+   "winner": "మర్రివాడ సుధాకర్ రెడ్డి",
+   "margin": 826,
+   "force": true,
+   "note": "owner: Independent (ETV label: YSRCP rebel)"
+  },
+  {
+   "d": "eluru",
+   "m": "kalidindi",
+   "en": "Korukollu",
+   "side": "K",
+   "party": "JSP",
+   "winner": "వలవల రమేష్",
+   "force": true,
+   "note": "owner: Janasena (ETV: Independent)"
+  },
+  {
+   "d": "dr-b-r-ambedkar-konaseema",
+   "m": "mamidikuduru",
+   "en": "Pasarlapudi",
+   "side": "K",
+   "party": "JSP",
+   "winner": "మల్లాడి విష్ణు ప్రకాశరావు",
+   "force": true,
+   "note": "owner: Janasena (ETV: TDP)"
+  },
+  {
+   "d": "kakinada",
+   "m": "kajuluru",
+   "en": "Kajuluru",
+   "side": "O",
+   "party": "INDEPENDENT",
+   "force": true,
+   "note": "owner: JSP rebel, Independent (ETV: JSP)"
+  },
+  {
+   "d": "guntur",
+   "m": "kollipara",
+   "en": "Thumuluru",
+   "side": "Y",
+   "party": "YSRCP",
+   "winner": " ",
+   "unanimous": true,
+   "force": true,
+   "note": "owner: YSRCP unanimous, not TDP (ETV: TDP Avuthu Koteswari). Winner name blank until verified"
+  },
+  {
+   "d": "kadapa",
+   "m": "kamalapuram",
+   "en": "Kogatam",
+   "side": "K",
+   "party": "TDP",
+   "winner": "గండ్లూరు పద్మావతి",
+   "margin": 1502,
+   "force": true,
+   "note": "owner: TDP, Gandluru Padmavathi per poster (ETV: TDP rebel Mopuri Yellareddy)"
+  },
+  {
+   "d": "palnadu",
+   "m": "atchempet",
+   "en": "Orvakallu",
+   "side": "K",
+   "party": "JSP",
+   "winner": "పూల భవాని (2.5 ఏళ్లు) · పూల సౌజన్య (2.5 ఏళ్లు)",
+   "unanimous": true,
+   "force": true,
+   "note": "owner: shared term 2.5+2.5 years, both Janasena (ETV: Chava Bhavani)"
+  },
+  {
+   "d": "west-godavari",
+   "m": "tanuku",
+   "en": "Mandapaka",
+   "side": "O",
+   "party": "INDEPENDENT",
+   "force": true,
+   "note": "owner: Independent, not YSRCP"
+  },
+  {
+   "d": "prakasam",
+   "m": "korisapadu",
+   "en": "Medarametla",
+   "side": "K",
+   "party": "TDP",
+   "winner": "పోదిలి వెంకట్రావు",
+   "margin": 650
+  },
+  {
+   "d": "bapatla",
+   "m": "chirala",
+   "en": "Kothapalem",
+   "side": "Y",
+   "party": "YSRCP"
+  },
+  {
+   "d": "dr-b-r-ambedkar-konaseema",
+   "m": "atreyapuram",
+   "en": "Ryali",
+   "side": "K",
+   "party": "JSP",
+   "winner": "మద్దూరి రామకృష్ణ",
+   "margin": 700,
+   "force": true,
+   "note": "owner: Madduri Ramakrishna, 700 (ETV now declared: Madduri Sandhyadevi)"
+  },
+  {
+   "d": "dr-b-r-ambedkar-konaseema",
+   "m": "ainavilli",
+   "en": "Kondukuduru",
+   "side": "K",
+   "party": "JSP",
+   "force": true,
+   "note": "owner: Janasena (ETV: TDP)"
+  },
+  {
+   "d": "dr-b-r-ambedkar-konaseema",
+   "m": "ainavilli",
+   "en": "Veeravallipalem",
+   "side": "K",
+   "party": "JSP",
+   "force": true,
+   "note": "owner: Janasena (ETV: TDP)"
+  }
+ ],
+ "margins": [
+  {
+   "d": "krishna",
+   "m": "vuyyuru",
+   "en": "Jabarlapudi",
+   "side": "K",
+   "margin": 37
+  },
+  {
+   "d": "tirupati",
+   "m": "tada",
+   "en": "Vendalurupadu",
+   "side": "K",
+   "margin": 210
+  },
+  {
+   "d": "anakapalli",
+   "m": "munagapaka",
+   "en": "Arabupalem",
+   "side": "K",
+   "margin": 493
+  },
+  {
+   "d": "sri-sathya-sai",
+   "m": "puttaparthi",
+   "en": "Kappala Banda",
+   "side": "K",
+   "margin": 249
+  },
+  {
+   "d": "tirupati",
+   "m": "ozili",
+   "en": "Machavaram",
+   "side": "K",
+   "margin": 42
+  },
+  {
+   "d": "anakapalli",
+   "m": "rambilli",
+   "en": "Kattabolu",
+   "side": "K",
+   "margin": 258
+  },
+  {
+   "d": "vizianagaram",
+   "m": "santhakavati",
+   "en": "Krishnamvalasa",
+   "side": "K",
+   "margin": 534
+  },
+  {
+   "d": "vizianagaram",
+   "m": "santhakavati",
+   "en": "Billlani",
+   "side": "K",
+   "margin": 21
+  },
+  {
+   "d": "annamayya",
+   "m": "chowdepalle",
+   "en": "Pandillapalle",
+   "side": "K",
+   "margin": 425
+  },
+  {
+   "d": "kurnool",
+   "m": "gonegandla",
+   "en": "Iranbanda",
+   "side": "K",
+   "margin": 282
+  },
+  {
+   "d": "kadapa",
+   "m": "vemula",
+   "en": "Chintala Juturu",
+   "side": "K",
+   "margin": 1
+  },
+  {
+   "d": "chittoor",
+   "m": "irala",
+   "en": "Iruvarampalle",
+   "side": "K",
+   "margin": 137
+  },
+  {
+   "d": "palnadu",
+   "m": "sattenapalli",
+   "en": "Gandluru",
+   "side": "Y",
+   "margin": 14
+  },
+  {
+   "d": "prakasam",
+   "m": "tallur",
+   "en": "Vitalapuram",
+   "side": "Y",
+   "margin": 410
+  },
+  {
+   "d": "eluru",
+   "m": "mudinepalle",
+   "en": "Koduru",
+   "side": "K",
+   "margin": 468
+  },
+  {
+   "d": "krishna",
+   "m": "kankipadu",
+   "en": "Velpuru",
+   "side": "O",
+   "margin": 120
+  },
+  {
+   "d": "guntur",
+   "m": "kollipara",
+   "en": "Chakrayapalem",
+   "side": "K",
+   "margin": 1001
+  },
+  {
+   "d": "alluri-sitharama-raju",
+   "m": "munchingi-puttu",
+   "en": "Laxmipuram",
+   "side": "Y",
+   "margin": 721
+  },
+  {
+   "d": "sri-sathya-sai",
+   "m": "kadiri",
+   "en": "Kadiri Bramhana Palli",
+   "side": "K",
+   "margin": 424
+  },
+  {
+   "d": "krishna",
+   "m": "vuyyuru",
+   "en": "Akunuru",
+   "side": "K",
+   "margin": 120
+  },
+  {
+   "d": "krishna",
+   "m": "penamaluru",
+   "en": "Chodavaram",
+   "side": "K",
+   "margin": 946
+  },
+  {
+   "d": "krishna",
+   "m": "kankipadu",
+   "en": "Kolavennu",
+   "side": "K",
+   "margin": 127
+  },
+  {
+   "d": "east-godavari",
+   "m": "mandapeta",
+   "en": "Tapeswaram",
+   "side": "K",
+   "margin": 2606
+  },
+  {
+   "d": "ntr",
+   "m": "nandigama",
+   "en": "Peddavaram",
+   "side": "Y",
+   "margin": 696
+  },
+  {
+   "d": "sri-sathya-sai",
+   "m": "nallamada",
+   "en": "Nallamada",
+   "side": "Y",
+   "margin": 791
+  },
+  {
+   "d": "krishna",
+   "m": "kankipadu",
+   "en": "Edupugallu",
+   "side": "K",
+   "margin": 2205
+  },
+  {
+   "d": "chittoor",
+   "m": "bangarupalem",
+   "en": "Jambuvaripalle",
+   "side": "K",
+   "margin": 145
+  }
+ ]
+}
