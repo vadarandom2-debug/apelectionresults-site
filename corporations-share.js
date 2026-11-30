@@ -22,18 +22,22 @@
   function foot(k, W, H) { const { rr, T } = k; rr(0, H - 88, W, 88, 0, "#111827"); T("apelectionresults.com", 60, H - 32, '600 30px "Inter Tight"', "#fff"); T("లైవ్ ఫలితాలు · Live results", W - 60, H - 32, '700 26px "Anek Telugu"', "#f2c230", "right"); }
   const sums = (list, tally) => { const T = { K: 0, Y: 0, O: 0, n: 0, heads: { K: 0, Y: 0, O: 0 }, hd: 0 }; for (const c of list) { const t = tally(c); T.K += t.K; T.Y += t.Y; T.O += t.O; T.n += c.total || c.divs.length; if (c.mayor.side) { T.heads[c.mayor.side]++; T.hd++; } } T.dec = T.K + T.Y + T.O; return T; };
 
-  async function drawSummary(cv, X) {
-    const { data, kind } = X.get(), list = X.view(), W = 1080, rowH = 60, H = 880 + list.length * rowH + 150;
-    const k = kit(cv, W, H); await ready(); const { c, T, rr } = k, t = sums(list, X.tally);
-    await head(k, W, "ఫలితాలు", kind === "C" ? "కార్పొరేషన్లు · మేయర్ & డివిజన్లు" : kind === "M" ? "మున్సిపాలిటీలు · చైర్‌పర్సన్ & వార్డులు" : "కార్పొరేషన్లు & మున్సిపాలిటీలు");
-    T(nf(t.dec), 60, 500, '800 170px "Inter Tight"', "#111827"); const nw = c.measureText(nf(t.dec)).width;
-    T(`/ ${nf(t.n)}`, 60 + nw + 20, 500, '700 52px "Inter Tight"', "#98a2b3"); T("వార్డులు / డివిజన్ల ఫలితాలు ప్రకటించారు", 64, 556, '700 32px "Anek Telugu"', "#475467");
-    rr(60, 580, W - 120, 16, 8, "#eceef3"); if (t.n) rr(60, 580, Math.max(16, (W - 120) * (t.dec / t.n)), 16, 8, "#111827");
-    const bw = (W - 120 - 40) / 3;
-    ["K", "Y", "O"].forEach((s, i) => { const x = 60 + i * (bw + 20); rr(x, 630, bw, 190, 24, "#f7f8fa"); rr(x, 630, 10, 190, 5, COL[s]); T(nf(t[s]), x + 34, 728, '800 84px "Inter Tight"', COL[s]); T(NAME[s], x + 34, 772, '700 30px "Anek Telugu"', "#111827"); T(`అధిపతులు ${t.heads[s]}`, x + 34, 806, '600 24px "Anek Telugu"', "#667085"); });
-    let y = 850; T("సంస్థ", 70, y + 30, '700 24px "Anek Telugu"', "#667085"); T("మేయర్ / చైర్‌పర్సన్", 440, y + 30, '700 24px "Anek Telugu"', "#667085");
+  const P1 = 15, PN = 23; // rows on the first page (with the big numbers) and on the next pages (1080 x up to 1920, so WhatsApp / X do not crop it)
+  const pages = (list) => { const o = [list.slice(0, P1)]; for (let i = P1; i < list.length; i += PN) o.push(list.slice(i, i + PN)); return o; };
+  async function drawSummary(cv, X, rows, pi, np) {
+    const { kind } = X.get(), all = X.view(), W = 1080, rowH = 60, first = pi === 0, y0 = first ? 850 : 360, H = y0 + 44 + rows.length * rowH + 40 + 88;
+    const k = kit(cv, W, H); await ready(); const { c, T, rr } = k, t = sums(all, X.tally);
+    await head(k, W, "ఫలితాలు", (kind === "C" ? "కార్పొరేషన్లు · మేయర్ & డివిజన్లు" : kind === "M" ? "మున్సిపాలిటీలు · చైర్‌పర్సన్ & వార్డులు" : "కార్పొరేషన్లు & మున్సిపాలిటీలు") + (np > 1 ? ` · ${pi + 1}/${np}` : ""));
+    if (first) {
+      T(nf(t.dec), 60, 500, '800 170px "Inter Tight"', "#111827"); const nw = c.measureText(nf(t.dec)).width;
+      T(`/ ${nf(t.n)}`, 60 + nw + 20, 500, '700 52px "Inter Tight"', "#98a2b3"); T("వార్డులు / డివిజన్ల ఫలితాలు ప్రకటించారు", 64, 556, '700 32px "Anek Telugu"', "#475467");
+      rr(60, 580, W - 120, 16, 8, "#eceef3"); if (t.n) rr(60, 580, Math.max(16, (W - 120) * (t.dec / t.n)), 16, 8, "#111827");
+      const bw = (W - 120 - 40) / 3;
+      ["K", "Y", "O"].forEach((s, i) => { const x = 60 + i * (bw + 20); rr(x, 630, bw, 190, 24, "#f7f8fa"); rr(x, 630, 10, 190, 5, COL[s]); T(nf(t[s]), x + 34, 728, '800 84px "Inter Tight"', COL[s]); T(NAME[s], x + 34, 772, '700 30px "Anek Telugu"', "#111827"); T(`అధిపతులు ${t.heads[s]}`, x + 34, 806, '600 24px "Anek Telugu"', "#667085"); });
+    }
+    const y = y0; T("సంస్థ", 70, y + 30, '700 24px "Anek Telugu"', "#667085"); T("మేయర్ / చైర్‌పర్సన్", 440, y + 30, '700 24px "Anek Telugu"', "#667085");
     ["K", "Y", "O"].forEach((s, i) => T(NAME[s].slice(0, 4), 790 + i * 100 + 40, y + 30, '700 24px "Anek Telugu"', COL[s], "right"));
-    list.forEach((b, i) => { const ty = y + 44 + i * rowH, tt = X.tally(b); if (i % 2 === 0) rr(60, ty, W - 120, rowH - 4, 10, "#f7f8fa");
+    rows.forEach((b, i) => { const ty = y + 44 + i * rowH, tt = X.tally(b); if (i % 2 === 0) rr(60, ty, W - 120, rowH - 4, 10, "#f7f8fa");
       T(b.te || b.en, 76, ty + 38, '700 28px "Anek Telugu"', "#111827");
       if (b.mayor.party) { const col = PC[b.mayor.party] || COL.O; rr(440, ty + 11, 12, 34, 6, col); T(`${b.mayor.party} ${b.mayor.status === "won" ? "✔" : "↑"}`, 464, ty + 38, '800 24px "Inter Tight"', "#111827"); } else T("—", 444, ty + 38, '600 26px "Inter Tight"', "#98a2b3");
       ["K", "Y", "O"].forEach((s, j) => T(tt[s], 790 + j * 100 + 40, ty + 38, '800 28px "Inter Tight"', tt[s] ? COL[s] : "#98a2b3", "right")); });
@@ -74,18 +78,23 @@
   let box;
   async function open(one) {
     const X = window.CPX; if (!X?.get().data) return;
-    if (!box) { box = document.createElement("div"); box.className = "shm"; box.innerHTML = '<div class="shm-in"><div class="shm-bar"><b>ఇమేజ్ షేర్ <small>Share as image</small></b><button type="button" data-a="x" aria-label="Close">✕</button></div><div class="shm-cv"><canvas></canvas></div><div class="shm-act"><button type="button" data-a="share">📤 షేర్ <small>Share</small></button><button type="button" data-a="dl">⬇ డౌన్‌లోడ్ <small>Download</small></button><button type="button" data-a="cap">📋 క్యాప్షన్ కాపీ <small>Copy caption</small></button></div><p class="shm-msg"></p></div>'; document.body.appendChild(box);
+    if (!box) { box = document.createElement("div"); box.className = "shm"; box.innerHTML = '<div class="shm-in"><div class="shm-bar"><b>ఇమేజ్ షేర్ <small>Share as image</small></b><button type="button" data-a="x" aria-label="Close">✕</button></div><div class="shm-cv"></div><div class="shm-act"><button type="button" data-a="share">📤 షేర్ <small>Share</small></button><button type="button" data-a="dl">⬇ డౌన్‌లోడ్ <small>Download</small></button><button type="button" data-a="cap">📋 క్యాప్షన్ కాపీ <small>Copy caption</small></button></div><p class="shm-msg"></p></div>'; document.body.appendChild(box);
       box.addEventListener("click", async (e) => { const a = e.target.closest("[data-a]")?.dataset.a; if (e.target === box || a === "x") { box.hidden = true; return; } if (!a) return;
-        const cv = box.querySelector("canvas"), msg = box.querySelector(".shm-msg"), name = `ap-results-${box.dataset.one === "1" ? "body" : "all"}-${Date.now()}.png`;
+        const cvs = [...box.querySelectorAll("canvas")], msg = box.querySelector(".shm-msg"), base = `ap-results-${box.dataset.one === "1" ? "body" : "all"}-${Date.now()}`;
         try {
           if (a === "cap") { await navigator.clipboard.writeText(box.dataset.cap); msg.textContent = "క్యాప్షన్ కాపీ అయింది · Caption copied"; return; }
-          const blob = await toBlob(cv), file = new File([blob], name, { type: "image/png" });
-          if (a === "share" && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text: box.dataset.cap }); return; }
-          const u = URL.createObjectURL(blob), l = document.createElement("a"); l.href = u; l.download = name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); msg.textContent = a === "share" ? "ఈ డివైస్‌లో నేరుగా షేర్ కాదు — ఇమేజ్ డౌన్‌లోడ్ అయింది · Saved, attach it in X / WhatsApp" : "డౌన్‌లోడ్ అయింది · Saved";
+          const blobs = await Promise.all(cvs.map(toBlob)), files = blobs.map((b, i) => new File([b], `${base}${blobs.length > 1 ? "-" + (i + 1) : ""}.png`, { type: "image/png" }));
+          if (a === "share" && navigator.canShare?.({ files })) { await navigator.share({ files, text: box.dataset.cap }); return; }
+          for (const f of files) { const u = URL.createObjectURL(f), l = document.createElement("a"); l.href = u; l.download = f.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 8000); await new Promise((r) => setTimeout(r, 400)); }
+          msg.textContent = a === "share" ? "ఈ డివైస్‌లో నేరుగా షేర్ కాదు — ఇమేజ్(లు) డౌన్‌లోడ్ అయ్యాయి · Saved, attach in X / WhatsApp" : `డౌన్‌లోడ్ అయింది (${files.length}) · Saved`;
         } catch (err) { if (err?.name !== "AbortError") msg.textContent = "ఇమేజ్ చేయడంలో సమస్య · Could not make the image"; } }); }
-    const cv = box.querySelector("canvas"); box.hidden = false; box.querySelector(".shm-msg").textContent = "తయారవుతోంది… Making the image…";
+    const holder = box.querySelector(".shm-cv"); holder.innerHTML = ""; box.hidden = false; box.querySelector(".shm-msg").textContent = "తయారవుతోంది… Making the image…";
     box.dataset.one = one ? "1" : "0"; box.dataset.cap = caption(X, one);
-    try { await (one ? drawBody(cv, X) : drawSummary(cv, X)); box.querySelector(".shm-msg").textContent = ""; } catch { box.querySelector(".shm-msg").textContent = "ఇమేజ్ చేయడంలో సమస్య · Could not make the image"; }
+    try {
+      const pg = one ? [null] : pages(X.view());
+      for (let i = 0; i < pg.length; i++) { const cv = document.createElement("canvas"); holder.appendChild(cv); await (one ? drawBody(cv, X) : drawSummary(cv, X, pg[i], i, pg.length)); }
+      box.querySelector(".shm-msg").textContent = pg.length > 1 ? `${pg.length} ఇమేజ్‌లు — షేర్ చేస్తే అన్నీ వెళ్తాయి · ${pg.length} images, all are shared together` : "";
+    } catch { box.querySelector(".shm-msg").textContent = "ఇమేజ్ చేయడంలో సమస్య · Could not make the image"; }
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-share]"); if (b) open(b.dataset.share === "one"); });
 })();
