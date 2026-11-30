@@ -1,0 +1,50 @@
+# Municipal corporation (Mayor + division) results on counting day 30 Nov 2026: refresh live/corp.json from ETV Bharat's tracker every ~10 s,
+# push when something changed (at most every 30 s). The page reads live/corp.json straight from the repo (raw.githubusercontent.com).
+name: live-corp
+on:
+  schedule:
+    - cron: "7 0-18 30 11 *"
+    - cron: "7 0-18 1 12 *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: live-corp
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'vadarandom2-debug/apelectionresults-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 62
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check ETV every ~10 seconds for 57 minutes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "vadarandom2-debug"
+          git config user.email "263738643+vadarandom2-debug@users.noreply.github.com"
+          end=$(( $(date +%s) + 3420 )); last=0; pending=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            if node .github/rural/live-corp.mjs | grep -q changed; then pending=1; fi
+            if [ "$pending" = 1 ] && [ $(( $(date +%s) - last )) -ge 30 ]; then
+              cp live/corp.json /tmp/corp-new.json
+              git fetch -q origin main && git reset -q --hard origin/main
+              cp /tmp/corp-new.json live/corp.json
+              git add -f live/corp.json
+              if git commit -qm "Live corporations $(date -u +%H:%MZ)"; then git push -q origin HEAD:main && last=$(date +%s); fi
+              pending=0
+            fi
+            sleep 8
+          done
+      - name: Start the next run
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(date -u +%m-%d); h=$(date -u +%H)
+          case "$d" in 11-30) if [ "$h" -lt 19 ]; then gh workflow run live-corp.yml --ref main; fi;; esac
