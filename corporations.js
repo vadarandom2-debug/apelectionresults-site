@@ -74,7 +74,7 @@
     const t = tally(c), n = c.total || c.divs.length;
     const tiles = c.divs.map((d) => { const k = `${c.id}|${d[0]}`, fresh = d[1] && !first && !seen.has(k); if (d[1]) seen.add(k); return `<div class="tl ${d[1]}${fresh ? " new" : ""}" title="${esc(`Division ${d[0]}${d[3] ? " · " + d[3] : ""}${d[2] ? " · " + d[2] : ""}`)}">${d[0]}${d[2] ? `<small>${esc(d[2])}</small>` : ""}</div>`; }).join("");
     const done = c.divs.filter((d) => d[1]).reverse();
-    $("cpBody").innerHTML = `<div class="dv-head"><h2>${esc(c.te || c.en)} <small>${esc(c.en)}</small></h2><div class="legend">${["K", "Y", "O"].map((k) => `<span style="--c:${COL[k]}"><u></u>${SIDE[k][0]} ${t[k]}</span>`).join("")}<span><u style="background:#1b2338;border:1px dashed #2f3b58"></u>వెయిటింగ్ ${n - t.K - t.Y - t.O}</span></div></div>${mayorHtml(c)}
+    $("cpBody").innerHTML = `<div class="dv-head"><h2>${esc(c.te || c.en)} <small>${esc(c.en)}</small></h2><button type="button" class="shbtn" data-share="one">🖼️ ఇమేజ్‌గా షేర్ <small>Share image</small></button><div class="legend">${["K", "Y", "O"].map((k) => `<span style="--c:${COL[k]}"><u></u>${SIDE[k][0]} ${t[k]}</span>`).join("")}<span><u style="background:#1b2338;border:1px dashed #2f3b58"></u>వెయిటింగ్ ${n - t.K - t.Y - t.O}</span></div></div>${mayorHtml(c)}
       <div class="cols"><div><div class="grid">${tiles}</div></div><div class="list"><h4>తాజా ఫలితాలు · Declared divisions (${done.length})</h4>${done.map((d) => `<div class="row"><span class="dn">#${d[0]}</span>${d[6] ? `<img class="av" src="${esc(d[6])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="av"></span>`}<span class="nm">${esc(d[3] || d[4] || "—")}${d[4] && d[3] ? `<small>${esc(d[4])}</small>` : ""}</span><span class="pt ${d[1]}" style="--c:${COL[d[1]]}">${esc(d[2])}</span></div>`).join("") || `<p class="empty">ఇంకా ఫలితాలు రాలేదు · No division declared yet</p>`}</div></div>`;
   }
   function render() { const n = (k) => data.corps.filter((c) => (c.kind || "C") === k).length; $("cpKind").innerHTML = [["A", "అన్నీ", "All", data.corps.length], ["C", "కార్పొరేషన్లు", "Corporations", n("C")], ["M", "మున్సిపాలిటీలు", "Municipalities", n("M")]].map(([k, te, en, v]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${te} <small>${en}</small> <b>${v}</b></button>`).join(""); score(); $("cpCards").innerHTML = view().map(card).join(""); detail(); first = false; }
@@ -90,5 +90,6 @@
     $("cpAge").textContent = s === null ? "లోడ్ అవుతోంది… Loading" : `${s} సెకన్ల క్రితం చెక్ చేశాం · checked ${s}s ago`;
     $("cpLive").classList.toggle("off", !live); $("cpLiveT").textContent = live ? "LIVE" : "RECONNECTING";
   }
+  window.CPX = { get: () => ({ data, kind, sel }), view, tally };
   setInterval(tickAge, 1000); setInterval(load, 10000); load();
 })();
