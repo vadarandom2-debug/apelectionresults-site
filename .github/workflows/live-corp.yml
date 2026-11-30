@@ -32,9 +32,8 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             if node .github/rural/live-corp.mjs | grep -q changed; then pending=1; fi
             if [ "$pending" = 1 ] && [ $(( $(date +%s) - last )) -ge 30 ]; then
-              cp live/corp.json /tmp/corp-new.json
               git fetch -q origin main && git reset -q --hard origin/main
-              cp /tmp/corp-new.json live/corp.json
+              node .github/rural/live-corp.mjs > /dev/null
               git add -f live/corp.json
               if git commit -qm "Live corporations $(date -u +%H:%MZ)"; then git push -q origin HEAD:main && last=$(date +%s); fi
               pending=0
