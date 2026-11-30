@@ -523,6 +523,15 @@
    "winner": "పెనుమల్లు సుధాకర్ రెడ్డి",
    "force": true,
    "note": "owner: name correct, party YSRCP (ETV: TDP)"
+  },
+  {
+   "d": "nellore",
+   "m": "kaluvoya",
+   "en": "Teluguraya Puram",
+   "side": "Y",
+   "party": "YSRCP",
+   "force": true,
+   "note": "owner: YSRCP supporter won (TDP paper also reported)"
   }
  ],
  "margins": [
