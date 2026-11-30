@@ -16,5 +16,90 @@
    "note": "owner: name Kandru, majority 13,635 (ETV spelled Kondru)"
   }
  ],
- "div": []
+ "div": [
+  {
+   "c": "Tanuku",
+   "n": 3,
+   "party": "CPI",
+   "cand": "బోదని ఇందిరా జ్యోతి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 7,
+   "party": "TDP",
+   "cand": "సానిబోయిన భాస్వే లక్ష్మి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 11,
+   "party": "TDP",
+   "cand": "తామరపు శ్రీవాను"
+  },
+  {
+   "c": "Tanuku",
+   "n": 15,
+   "party": "JSP",
+   "cand": "యాదగని నాగలక్ష్మి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 19,
+   "party": "JSP",
+   "cand": "మారిశెట్టి మురళీ కృష్ణ"
+  },
+  {
+   "c": "Tanuku",
+   "n": 24,
+   "party": "TDP",
+   "cand": "పట్టవెట్టి వెంకట తాయారు"
+  },
+  {
+   "c": "Tanuku",
+   "n": 27,
+   "party": "TDP",
+   "cand": "కుమ్మాల ఇందిరాదేవి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 28,
+   "party": "TDP",
+   "cand": "కొమ్మురెడ్డి రమాదేవి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 35,
+   "party": "JSP",
+   "cand": "అనుకూల రమేష్"
+  },
+  {
+   "c": "Tanuku",
+   "n": 36,
+   "party": "TDP",
+   "cand": "ఓమ్మి రాంబాబు"
+  },
+  {
+   "c": "Tanuku",
+   "n": 39,
+   "party": "BJP",
+   "cand": "యనంపూడి శ్రీదేవి"
+  },
+  {
+   "c": "Tanuku",
+   "n": 40,
+   "party": "TDP",
+   "cand": "గమిని రామచంద్రరావు"
+  },
+  {
+   "c": "Tanuku",
+   "n": 43,
+   "party": "TDP",
+   "cand": "గుబ్బల్ల హరిత"
+  },
+  {
+   "c": "Tanuku",
+   "n": 44,
+   "party": "TDP",
+   "cand": "గుబ్బల శ్రీనివాస రావు"
+  }
+ ]
 }
