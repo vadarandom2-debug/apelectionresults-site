@@ -3,42 +3,35 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>కార్పొరేషన్లు & మున్సిపాలిటీల ఫలితాలు · Live · AP 2026</title>
-<meta name="description" content="Live Mayor and division results for Srikakulam, Kakinada, Rajamahendravaram and Mangalagiri-Tadepalli corporations, 30 Nov 2026." />
-<meta property="og:title" content="AP Corporation Results LIVE · నగరపాలక సంస్థల ఫలితాలు" />
-<meta property="og:description" content="Mayor and division-wise live results: Srikakulam, Kakinada, Rajamahendravaram, Mangalagiri-Tadepalli." />
+<meta name="robots" content="noindex" />
+<title>నిర్వహణలో ఉంది · Under maintenance</title>
 <meta name="theme-color" content="#0b0f1a" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="corporations.css?v=20261130o" />
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@500;700;800&family=Inter+Tight:wght@600;800&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0b0f1a;--card:#131a2b;--line:#243049;--ink:#f1f4fb;--mut:#93a0bd;--k:#e0a200}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Anek Telugu","Inter Tight",system-ui,sans-serif;background-image:radial-gradient(800px 500px at 15% -10%,rgba(224,162,0,.18),transparent 60%),radial-gradient(700px 500px at 100% 0,rgba(29,95,196,.22),transparent 60%)}
+main{max-width:560px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px 28px}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}.brand img{width:40px;height:40px}.brand b{font:800 22px "Inter Tight"}.brand i{color:var(--k);font-style:normal}
+.gear{width:72px;height:72px;margin:0 auto 18px;color:var(--k)}.gear svg{width:100%;height:100%;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.25;margin-bottom:6px}
+.en{font:600 18px "Inter Tight";color:var(--k);margin-bottom:16px}
+p{color:var(--mut)}p+p{margin-top:8px}
+.pill{display:inline-block;margin-top:22px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.gear svg{animation:none}}
+</style>
 </head>
 <body>
-<header class="cp-top">
-  <a class="cp-brand" href="./?home" aria-label="AP Election Results"><img src="assets/brand/apresults-icon.svg" alt="" /><span><b>AP<i>·</i>results</b><small>ఎన్నికల ఫలితాలు</small></span></a>
-  <nav class="cp-nav"><a href="panchayat.html">పంచాయతీ <small>Panchayat</small></a><a href="./?home#/local">స్థానిక సంస్థలు <small>Local bodies</small></a></nav>
-  <span class="cp-live" id="cpLive"><i></i><span id="cpLiveT">LIVE</span></span>
-</header>
-
-<main class="cp">
-  <section class="cp-hero">
-    <p class="cp-eyebrow">ఆంధ్రప్రదేశ్ · 30 నవంబర్ 2026 · మేయర్ / చైర్‌పర్సన్ & వార్డు ఫలితాలు</p>
-    <h1>కార్పొరేషన్లు & మున్సిపాలిటీల <em>ఫలితాలు</em><span>Corporations &amp; municipalities · Mayor / Chairperson + wards · live</span></h1>
-    <div class="cp-meta"><span id="cpClock"></span><span id="cpAge">లోడ్ అవుతోంది… Loading</span><button type="button" id="cpRefresh">↻ రిఫ్రెష్ <small>Refresh</small></button></div>
-  </section>
-
-  <section class="cp-over" id="cpOver" aria-live="polite"></section>
-  <div class="cp-kindrow"><div class="cp-kind" id="cpKind" role="group" aria-label="Body type"></div><button type="button" class="shbtn" data-share="all">🖼️ ఇమేజ్‌గా షేర్ <small>Share results as image</small></button></div>
-  <section class="cp-score" id="cpScore" aria-live="polite"></section>
-  <section class="cp-cards" id="cpCards"></section>
-
-  <section class="cp-detail" id="cpDetail" hidden>
-    <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="Corporation"></div>
-    <div id="cpBody"></div>
-  </section>
-
-  <p class="cp-foot"><b>కూటమి = టీడీపీ + జనసేన + బీజేపీ</b> · Kutami = TDP + Janasena + BJP. Results update live every few seconds; Mayor shows as it is declared.</p>
+<main>
+  <div class="brand"><img src="assets/brand/apresults-icon.svg" alt="" onerror="this.remove()" /><b>AP<i>·</i>results</b></div>
+  <div class="gear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></svg></div>
+  <h1>సైట్ నిర్వహణలో ఉంది</h1>
+  <div class="en">We are down for maintenance</div>
+  <p>నిర్వహణ పనుల కారణంగా ఈ సైట్ తాత్కాలికంగా అందుబాటులో లేదు. త్వరలో మళ్లీ వస్తాము. అసౌకర్యానికి క్షమించండి.</p>
+  <p>This site is temporarily unavailable due to maintenance. We will be back soon. Sorry for the inconvenience.</p>
+  <span class="pill">తర్వాత మళ్లీ చూడండి · Please check back later</span>
 </main>
-<script src="corporations.js?v=20261130o"></script>
-<script src="corporations-share.js?v=20261130o"></script>
 </body>
 </html>
