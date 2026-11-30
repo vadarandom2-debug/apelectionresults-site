@@ -30,7 +30,11 @@
   }
 
   async function load() {
-    let j = /[?&]local/.test(location.search) ? null : await getJ(`${RAW}?t=${Math.floor(Date.now() / 5000)}`);
+    let j = null;
+    if (!/[?&]local/.test(location.search)) {
+      const q = `?t=${Math.floor(Date.now() / 5000)}`, [a, b] = await Promise.all([getJ(RAW + q), getJ(RAW.replace("/main/", "/refs/heads/main/") + q)]);
+      j = a && b ? (Date.parse(b.updated) >= Date.parse(a.updated) ? b : a) : a || b;
+    }
     if (!j?.corps?.length) j = await getJ(`live/corp.json?t=${Math.floor(Date.now() / 5000)}`);
     const age = j ? Date.now() - Date.parse(j.updated) : 1e12;
     // the job only rewrites the file when numbers change, so "updated" can be old on a quiet minute: only go direct if it is very old or missing
