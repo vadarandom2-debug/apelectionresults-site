@@ -46,7 +46,7 @@
   function mayorHtml(c) {
     const m = c.mayor, col = COL[m.side] || "#445", label = m.status === "won" ? "గెలుపు · WON" : m.status === "lead" ? "ఆధిక్యం · LEAD" : "వెయిటింగ్ · Awaiting";
     const who = m.cand_te || m.cand_en;
-    return `<div class="mayor" style="--c:${col}">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div><span>${isM(c) ? "చైర్‌పర్సన్ · Chairperson" : "మేయర్ · Mayor"}</span><b>${who ? esc(who) : "—"}</b>${m.party ? `<span>${esc(m.party)}${m.margin ? ` · మెజారిటీ ${Number(m.margin).toLocaleString("en-IN")}` : ""}</span>` : ""}</div><em class="st ${m.status}">${label}</em></div>`;
+    return `<div class="mayor" style="--c:${col}">${m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div><span>${isM(c) ? "చైర్‌పర్సన్ · Chairperson" : "మేయర్ · Mayor"}</span><b>${who ? esc(who) : "—"}</b>${m.party ? `<span>${esc(m.party)}${m.margin ? ` · ${m.status === "won" ? "మెజారిటీ" : "ఆధిక్యం"} ${Number(m.margin).toLocaleString("en-IN")}` : ""}</span>` : ""}</div><em class="st ${m.status}">${label}</em></div>`;
   }
   function chips(t) {
     const order = ["TDP", "JSP", "BJP", "YSRCP", "IND"], cl = { TDP: COL.K, JSP: "#e8232a", BJP: "#ff9933", YSRCP: COL.Y, IND: COL.O };
