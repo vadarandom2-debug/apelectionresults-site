@@ -1,0 +1,59 @@
+:root{--bg:#0b0f1a;--card:#131a2b;--card2:#182036;--line:#243049;--ink:#f1f4fb;--mut:#93a0bd;--k:#e0a200;--y:#1d5fc4;--o:#8a63d2;--live:#e11d2e;--ok:#18b26b}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.45 "Anek Telugu","Inter Tight",system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 500px at 10% -5%,rgba(224,162,0,.16),transparent 60%),radial-gradient(800px 500px at 95% 0,rgba(29,95,196,.2),transparent 60%)}
+a{color:inherit}
+small{font-weight:500;color:var(--mut);font-size:.78em}
+.cp-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(11,15,26,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.cp-brand{display:flex;align-items:center;gap:9px;text-decoration:none}.cp-brand img{width:30px;height:30px}
+.cp-brand b{display:block;font:800 17px/1 "Inter Tight";letter-spacing:.2px}.cp-brand i{color:var(--k);font-style:normal}.cp-brand small{display:block;font-size:11px}
+.cp-nav{display:flex;gap:6px;margin-left:auto;overflow:auto}.cp-nav a{text-decoration:none;font-weight:700;font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}.cp-nav a:hover{border-color:var(--k)}
+.cp-live{display:inline-flex;align-items:center;gap:7px;background:var(--live);color:#fff;font:900 12px/1 "Inter Tight";letter-spacing:1.5px;padding:7px 12px;border-radius:99px}
+.cp-live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.3s infinite}.cp-live.off{background:#445}.cp-live.off i{animation:none}
+@keyframes pulse{50%{opacity:.25}}
+.cp{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.cp-hero{padding:18px 0 10px}
+.cp-eyebrow{color:var(--k);font-weight:700;font-size:13px;letter-spacing:.3px}
+.cp-hero h1{font-weight:800;font-size:clamp(30px,6vw,54px);line-height:1.22;margin:4px 0 6px}
+.cp-hero h1 em{font-style:normal;color:#f2c230}.cp-hero h1 span{display:block;font:600 14px/1.4 "Inter Tight";color:var(--mut);margin-top:4px}
+.cp-meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--mut);font-size:13px}
+.cp-meta button{font:700 13px "Anek Telugu";color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer}.cp-meta button:hover{border-color:var(--k)}
+.cp-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:4px solid var(--c)}
+.sc .t{font-weight:700;font-size:14px}.sc .n{font:900 44px/1.05 "Inter Tight";margin-top:2px}.sc .s{color:var(--mut);font-size:12.5px}
+.cp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:transform .15s,border-color .15s;position:relative;overflow:hidden}
+.cc:hover,.cc.on{border-color:var(--k);transform:translateY(-2px)}.cc.on{box-shadow:0 0 0 1px var(--k)}
+.cc h3{font-weight:800;font-size:22px;line-height:1.2}.cc h3 small{display:block;font:600 12px "Inter Tight"}
+.mayor{display:flex;align-items:center;gap:10px;margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--card2);border-left:5px solid var(--c,#445)}
+.mayor img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#2a344d;flex:none}
+.mayor b{display:block;font-size:15px;line-height:1.25}.mayor span{font-size:12px;color:var(--mut)}
+.mayor .st{margin-left:auto;font:800 11px "Inter Tight";letter-spacing:.8px;padding:4px 9px;border-radius:99px;background:#2a344d;white-space:nowrap}
+.mayor .st.won{background:var(--ok);color:#04150c}.mayor .st.lead{background:#f2c230;color:#221a00}
+.bar{position:relative;display:flex;height:16px;border-radius:99px;overflow:hidden;background:#222c44}
+.bar i{display:block;height:100%;transition:width .6s}.bar .mid{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:800 12px "Inter Tight";padding:4px 9px;border-radius:99px;background:#222c44;display:inline-flex;gap:6px;align-items:center}
+.chip u{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.prog{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px;margin-top:8px}
+.cp-detail{margin-top:22px}
+.cp-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.cp-tabs button{font:800 14px "Anek Telugu";color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.cp-tabs button[aria-selected=true]{background:var(--k);color:#1b1400;border-color:var(--k)}
+.dv-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:14px 0 10px}.dv-head h2{font-weight:800;font-size:24px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-left:auto}.legend span{display:inline-flex;gap:6px;align-items:center}.legend u{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}
+.tl{aspect-ratio:1;border-radius:10px;background:#1b2338;border:1px dashed #2f3b58;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 16px/1 "Inter Tight";color:#6b7896;position:relative;cursor:default}
+.tl small{font-size:9px;font-weight:800;margin-top:3px;letter-spacing:.4px;color:inherit;opacity:.85}
+.tl.K{background:var(--k);color:#1b1400;border:0}.tl.Y{background:var(--y);color:#fff;border:0}.tl.O{background:var(--o);color:#fff;border:0}.tl.new{animation:pop 1.4s}
+@keyframes pop{0%{transform:scale(.6);box-shadow:0 0 0 0 #fff}40%{transform:scale(1.15)}100%{transform:scale(1);box-shadow:0 0 0 14px transparent}}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:6px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;max-height:520px;overflow:auto}
+.list h4{font-weight:800;font-size:15px;padding:10px 0 4px;position:sticky;top:0;background:var(--card)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row .dn{width:42px;font:800 13px "Inter Tight";color:var(--mut);flex:none}
+.row .nm{flex:1;font-weight:600;font-size:14px;line-height:1.25}.row .nm small{display:block}
+.row .pt{font:800 11px "Inter Tight";padding:3px 8px;border-radius:99px;background:var(--c);color:#fff}.row .pt.K{color:#1b1400}
+.empty{color:var(--mut);padding:14px 0}
+.cp-foot{margin-top:34px;color:var(--mut);font-size:13px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.cp-nav{display:none}.sc .n{font-size:36px}.grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}}
