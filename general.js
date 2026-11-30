@@ -117,7 +117,7 @@
   const rendered = {};
   const RENDER = { predict: () => window.renderPredictions?.(), past: renderOverview, assembly: renderAssembly, loksabha: renderLS, seats: () => { renderSeatsFilters(); renderSeats(); }, full: () => window.renderFullResults() };
   function show(tab, anchor) {
-    if (!TABS.includes(tab)) tab = "live";
+    if (!TABS.includes(tab) || tab === "live") tab = "local";
     document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab));
     document.documentElement.classList.remove("on-live"); // the Live tab is an ordinary page now (it used to hold a self-scrolling frame)
     document.querySelectorAll("[data-tab]").forEach((a) => a.setAttribute("aria-current", a.dataset.tab === tab ? "page" : "false"));
@@ -129,7 +129,7 @@
     const h = location.hash.slice(1);
     if (h.startsWith("/")) return show(h.slice(1));
     const el = h ? document.getElementById(h) : null, panel = el ? el.closest("[data-panel]") : null;
-    show(panel ? panel.dataset.panel : "live", panel ? h : null);
+    show(panel ? panel.dataset.panel : "local", panel ? h : null);
   }
   window.addEventListener("hashchange", route);
   // the results frame starts just under the dock
