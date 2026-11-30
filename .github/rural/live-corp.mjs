@@ -34,6 +34,7 @@ for (const o of OVF?.mayor || []) { const c = corps.get(nz(o.c)); if (c) c.mayor
 for (const o of OVF?.div || []) { const c = corps.get(nz(o.c)), d = c?.divs.find((x) => x[0] === Number(o.n)); if (d) { const ch = !!o.cand || (d[2] && d[2] !== pty(o.party)); d[1] = side(o.party); d[2] = pty(o.party); if (ch) { d[3] = o.cand || ""; d[4] = ""; d[6] = ""; } d[5] = o.status || "won"; } }
 for (const c of corps.values()) { c.divs.sort((a, b) => a[0] - b[0]); const s = list.find((x) => nz(x.Corporation || x.Municipality) === c.id); c.total = Math.max(c.divs.length, Number(s?.["District Total"]) || 0); }
 const out = [...corps.values()].filter((c) => c.divs.length || c.mayor.cand_te || c.mayor.status);
+for (const c of out) { c.mayor.photo = ""; for (const d of c.divs) d[6] = ""; } // no source photos on the site
 fs.mkdirSync("live", { recursive: true });
 const body = JSON.stringify({ updated: new Date().toISOString(), day, feed: { wards: wards.ts, mayors: mayors.ts }, corps: out });
 let old = ""; try { old = fs.readFileSync(OUT, "utf8"); } catch {}
