@@ -36,6 +36,7 @@
       j = a && b ? (Date.parse(b.updated) >= Date.parse(a.updated) ? b : a) : a || b;
     }
     if (!j?.corps?.length) j = await getJ(`live/corp.json?t=${Math.floor(Date.now() / 5000)}`);
+    for (const c of j?.corps || []) { c.mayor.photo = ""; for (const d of c.divs) d[6] = ""; }
     const age = j ? Date.now() - Date.parse(j.updated) : 1e12;
     // the job only rewrites the file when numbers change, so "updated" can be old on a quiet minute: only go direct if it is very old or missing
     if (!j?.corps?.length || age > 6 * 60 * 1000) { const e = await fromEtv(); if (e?.corps?.length && (!j?.corps?.length || count(e) >= count(j))) j = e; }
@@ -81,7 +82,15 @@
     $("cpBody").innerHTML = `<div class="dv-head"><h2>${esc(c.te || c.en)} <small>${esc(c.en)}</small></h2><button type="button" class="shbtn" data-share="one">🖼️ ఇమేజ్‌గా షేర్ <small>Share image</small></button><div class="legend">${["K", "Y", "O"].map((k) => `<span style="--c:${COL[k]}"><u></u>${SIDE[k][0]} ${t[k]}</span>`).join("")}<span><u style="background:#1b2338;border:1px dashed #2f3b58"></u>వెయిటింగ్ ${n - t.K - t.Y - t.O}</span></div></div>${mayorHtml(c)}
       <div class="cols"><div><div class="grid">${tiles}</div></div><div class="list"><h4>తాజా ఫలితాలు · Declared divisions (${done.length})</h4>${done.map((d) => `<div class="row"><span class="dn">#${d[0]}</span>${d[6] ? `<img class="av" src="${esc(d[6])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<span class="av"></span>`}<span class="nm">${esc(d[3] || d[4] || "—")}${d[4] && d[3] ? `<small>${esc(d[4])}</small>` : ""}</span><span class="pt ${d[1]}${d[2] === "JSP" || d[2] === "BJP" ? " p-" + d[2] : ""}" style="--c:${COL[d[1]]}">${esc(d[2])}</span></div>`).join("") || `<p class="empty">ఇంకా ఫలితాలు రాలేదు · No division declared yet</p>`}</div></div>`;
   }
-  function render() { const n = (k) => data.corps.filter((c) => (c.kind || "C") === k).length; $("cpKind").innerHTML = [["A", "అన్నీ", "All", data.corps.length], ["C", "కార్పొరేషన్లు", "Corporations", n("C")], ["M", "మున్సిపాలిటీలు", "Municipalities", n("M")]].map(([k, te, en, v]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${te} <small>${en}</small> <b>${v}</b></button>`).join(""); score(); $("cpCards").innerHTML = view().map(card).join(""); detail(); first = false; }
+  function overview() {
+    const row = (k, te, en) => {
+      const L = data.corps.filter((c) => (c.kind || "C") === k), w = L.filter((c) => c.mayor.status === "won"), l = L.filter((c) => c.mayor.status === "lead"), p = L.length - w.length - l.length, by = (a, x) => a.filter((c) => c.mayor.side === x).length;
+      const seg = (n, cls) => (L.length ? `<i class="${cls}" style="width:${(n / L.length) * 100}%"></i>` : "");
+      return `<div class="ov"><div class="ovh"><b>${te}</b> <small>${en}</small><span>${L.length}</span></div><div class="ovbar">${seg(w.length, "w")}${seg(l.length, "l")}${seg(p, "p")}</div><div class="ovn"><span class="w"><b>${w.length}</b> గెలుపు <small>Declared won</small></span><span class="l"><b>${l.length}</b> ఆధిక్యం <small>Leading</small></span><span class="p"><b>${p}</b> పెండింగ్ <small>Pending</small></span></div><div class="ovs">గెలిచినవారిలో · Won: <u style="--c:${COL.K}"></u>కూటమి ${by(w, "K")} <u style="--c:${COL.Y}"></u>YSRCP ${by(w, "Y")} <u style="--c:${COL.O}"></u>ఇతరులు ${by(w, "O")}</div></div>`;
+    };
+    $("cpOver").innerHTML = row("C", "కార్పొరేషన్లు · మేయర్", "Corporations · Mayor") + row("M", "మున్సిపాలిటీలు · చైర్‌పర్సన్", "Municipalities · Chairperson") + `<div class="ovshare"><button type="button" class="shbtn" data-share="ov">🖼️ ఓవర్‌వ్యూ ఇమేజ్‌గా షేర్ <small>Share overview as image</small></button></div>`;
+  }
+  function render() { const n = (k) => data.corps.filter((c) => (c.kind || "C") === k).length; $("cpKind").innerHTML = [["A", "అన్నీ", "All", data.corps.length], ["C", "కార్పొరేషన్లు", "Corporations", n("C")], ["M", "మున్సిపాలిటీలు", "Municipalities", n("M")]].map(([k, te, en, v]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${te} <small>${en}</small> <b>${v}</b></button>`).join(""); overview(); score(); $("cpCards").innerHTML = view().map(card).join(""); detail(); first = false; }
 
   document.addEventListener("click", (e) => {
     const kb = e.target.closest("[data-kind]"); if (kb && data) { kind = kb.dataset.kind; sel = ""; render(); return; }
