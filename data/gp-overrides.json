@@ -469,6 +469,50 @@
    "party": "JSP",
    "force": true,
    "note": "owner: Janasena (ETV: TDP)"
+  },
+  {
+   "d": "west-godavari",
+   "m": "elamanchili",
+   "en": "Siragalapalli",
+   "side": "K",
+   "party": "TDP",
+   "winner": "పీతల చిన్నారి",
+   "unanimous": true,
+   "force": true,
+   "note": "ABN Andhrajyothi: Yelamanchili mandal unanimous (23 Nov)"
+  },
+  {
+   "d": "west-godavari",
+   "m": "elamanchili",
+   "en": "Doddipatla",
+   "side": "K",
+   "party": "JSP",
+   "winner": "చేగొండి ఉమారాణి",
+   "unanimous": true,
+   "force": true,
+   "note": "ABN Andhrajyothi: Yelamanchili mandal unanimous (23 Nov)"
+  },
+  {
+   "d": "west-godavari",
+   "m": "elamanchili",
+   "en": "Nerudumilli",
+   "side": "K",
+   "party": "TDP",
+   "winner": "జల్లి వరప్రసాద్ బాబు",
+   "unanimous": true,
+   "force": true,
+   "note": "ABN Andhrajyothi: Yelamanchili mandal unanimous (23 Nov)"
+  },
+  {
+   "d": "west-godavari",
+   "m": "elamanchili",
+   "en": "Narinavari Meraka",
+   "side": "K",
+   "party": "TDP",
+   "winner": "బుంగ సాంసోను",
+   "unanimous": true,
+   "force": true,
+   "note": "ABN Andhrajyothi: Yelamanchili mandal unanimous (23 Nov)"
   }
  ],
  "margins": [
