@@ -1,6 +1,20 @@
 {
  "mayor": [
-  {"c": "Kandukuru", "party": "TDP", "status": "won", "cand": "పిడికిటి వెంకటేశ్వర్లు", "note": "owner: TDP chairperson won (NDA 34/40 wards)"}
+  {
+   "c": "Kandukuru",
+   "party": "TDP",
+   "status": "won",
+   "cand": "పిడికిటి వెంకటేశ్వర్లు",
+   "note": "owner: TDP chairperson won (NDA 34/40 wards)"
+  },
+  {
+   "c": "Ponnur",
+   "party": "TDP",
+   "status": "won",
+   "cand": "కాండ్రు విజయలక్ష్మి",
+   "margin": 13635,
+   "note": "owner: name Kandru, majority 13,635 (ETV spelled Kondru)"
+  }
  ],
  "div": []
 }
