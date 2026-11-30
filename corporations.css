@@ -71,3 +71,4 @@ small{font-weight:500;color:var(--mut);font-size:.78em}
 .shm-act{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}.shm-act button{flex:1;min-width:130px;font:800 14px "Anek Telugu";color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}.shm-act button:first-child{background:var(--k);color:#1b1400;border-color:var(--k)}.shm-act button:first-child small{color:#4a3600}
 .shm-msg{padding:0 16px 12px;color:var(--mut);font-size:13px;min-height:1em}
 .shm-cv{flex:1;min-height:0}.shm-cv canvas+canvas{margin-top:12px}
+.tl.p-JSP{background:#e8232a;color:#fff}.tl.p-BJP{background:#ff9933;color:#1b1400}.pt.p-JSP{background:#e8232a;color:#fff}.pt.p-BJP{background:#ff9933;color:#1b1400}
