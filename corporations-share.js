@@ -63,7 +63,7 @@
     const maj = Math.floor(n / 2) + 1; c.fillStyle = "#111827"; c.fillRect(60 + (W - 120) * (maj / n) - 1, 716, 3, 34);
     T(`ప్రకటించినవి ${dec}/${n} · మెజారిటీ ${maj}`, 60, 790, '700 30px "Anek Telugu"', "#475467");
     b.divs.forEach((d, i) => { const x = 60 + (i % cols) * (ts + 8), y = 830 + Math.floor(i / cols) * (ts + 8);
-      rr(x, y, ts, ts, 12, d[1] ? COL[d[1]] : "#eef0f5"); T(d[0], x + ts / 2, y + ts / 2 + (d[2] ? 4 : 10), '800 26px "Inter Tight"', d[1] === "K" ? "#1b1400" : d[1] ? "#fff" : "#98a2b3", "center");
+      rr(x, y, ts, ts, 12, d[1] ? PC[d[2]] || COL[d[1]] : "#eef0f5"); T(d[0], x + ts / 2, y + ts / 2 + (d[2] ? 4 : 10), '800 26px "Inter Tight"', d[2] === "TDP" || d[2] === "BJP" || (d[1] === "K" && !PC[d[2]]) ? "#1b1400" : d[1] ? "#fff" : "#98a2b3", "center");
       if (d[2]) T(d[2], x + ts / 2, y + ts / 2 + 24, '800 13px "Inter Tight"', d[1] === "K" ? "#1b1400" : "#fff", "center"); });
     foot(k, W, H);
   }
