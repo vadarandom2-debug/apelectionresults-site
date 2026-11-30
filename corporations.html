@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>నగరపాలక సంస్థల ఫలితాలు · Corporation Results Live · AP 2026</title>
+<meta name="description" content="Live Mayor and division results for Srikakulam, Kakinada, Rajamahendravaram and Mangalagiri-Tadepalli corporations, 30 Nov 2026." />
+<meta property="og:title" content="AP Corporation Results LIVE · నగరపాలక సంస్థల ఫలితాలు" />
+<meta property="og:description" content="Mayor and division-wise live results: Srikakulam, Kakinada, Rajamahendravaram, Mangalagiri-Tadepalli." />
+<meta name="theme-color" content="#0b0f1a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="corporations.css?v=20261130b" />
+</head>
+<body>
+<header class="cp-top">
+  <a class="cp-brand" href="./?home" aria-label="AP Election Results"><img src="assets/brand/apresults-icon.svg" alt="" /><span><b>AP<i>·</i>results</b><small>ఎన్నికల ఫలితాలు</small></span></a>
+  <nav class="cp-nav"><a href="panchayat.html">పంచాయతీ <small>Panchayat</small></a><a href="./?home#/local">స్థానిక సంస్థలు <small>Local bodies</small></a></nav>
+  <span class="cp-live" id="cpLive"><i></i><span id="cpLiveT">LIVE</span></span>
+</header>
+
+<main class="cp">
+  <section class="cp-hero">
+    <p class="cp-eyebrow">ఆంధ్రప్రదేశ్ · 30 నవంబర్ 2026 · మేయర్ & డివిజన్ ఫలితాలు</p>
+    <h1>నగరపాలక సంస్థల <em>ఫలితాలు</em><span>Corporation results · Mayor + divisions · live from ETV Bharat</span></h1>
+    <div class="cp-meta"><span id="cpClock"></span><span id="cpAge">లోడ్ అవుతోంది… Loading</span><button type="button" id="cpRefresh">↻ రిఫ్రెష్ <small>Refresh</small></button></div>
+  </section>
+
+  <section class="cp-score" id="cpScore" aria-live="polite"></section>
+  <section class="cp-cards" id="cpCards"></section>
+
+  <section class="cp-detail" id="cpDetail" hidden>
+    <div class="cp-tabs" id="cpTabs" role="tablist" aria-label="Corporation"></div>
+    <div id="cpBody"></div>
+  </section>
+
+  <p class="cp-foot"><b>కూటమి = టీడీపీ + జనసేన + బీజేపీ</b> · Kutami = TDP + Janasena + BJP. Data is read live from ETV Bharat's results feed every 15 seconds; Mayor shows as it is declared. <a href="https://www.etvbharat.com" target="_blank" rel="noopener">Source: ETV Bharat</a></p>
+</main>
+<script src="corporations.js?v=20261130b"></script>
+</body>
+</html>
