@@ -21,11 +21,12 @@
       const k = r[4]; if (!k) continue; s[k]++;
       if (r[7] === "unopposed") { s.u++; s["u" + k]++; }
     }
+    if (P3) Object.assign(S[3], { t: P3.t, K: P3.TDP + P3.JSP + P3.BJP, Y: P3.YSRCP, O: P3.OTH });
     const A = { t: 0, K: 0, Y: 0, O: 0, u: 0, uK: 0, uY: 0, uO: 0 }; for (const n in S) for (const k in A) A[k] += S[n][k];
     const cols = "minmax(0,1.3fr) repeat(3,minmax(0,.7fr)) minmax(0,.9fr) minmax(0,.9fr)";
     const hd = `<div class="lb-row lb-hd" style="--cols:${cols}"><span>దశ · Phase</span><span class="lb-ph" style="color:var(--TDP)">కూటమి</span><span class="lb-ph" style="color:var(--YSRCP)">వైసీపీ</span><span class="lb-ph" style="color:var(--OTH)">ఇతరులు</span><span class="lb-tot">ఏకగ్రీవాలు</span><span class="lb-tot">తేలినవి</span></div>`;
     const row = (name, sub, s) => `<div class="lb-row" style="--cols:${cols}"><span class="lb-name"><b>${name}</b><small>${sub}</small></span><span class="lb-n5" style="color:var(--TDP)">${nf(s.K)}</span><span class="lb-n5" style="color:var(--YSRCP)">${nf(s.Y)}</span><span class="lb-n5" style="color:var(--OTH)">${nf(s.O)}</span><span class="lb-tot">${nf(s.u)}</span><span class="lb-tot">${nf(s.K + s.Y + s.O)}<small>/${nf(s.t)}</small></span></div>`;
-    const body = PH.map(([n, te, en, d]) => row(te, `${en} · ${d}${n === 3 ? " · పోలింగ్ జరగాల్సి ఉంది · polling pending" : ""}`, S[n])).join("");
+    const body = PH.map(([n, te, en, d]) => row(te, `${en} · ${d}${n === 3 ? (P3 ? " · కౌంటింగ్ జరుగుతోంది · counting live" : " · పోలింగ్ జరగాల్సి ఉంది · polling pending") : ""}`, S[n])).join("");
     return strip([["కూటమి · Kutami", nf(A.K), "var(--TDP)", `ఏకగ్రీవం ${nf(A.uK)}`], ["వైసీపీ · YSRCP", nf(A.Y), "var(--YSRCP)", `ఏకగ్రీవం ${nf(A.uY)}`], ["ఇతరులు · Others", nf(A.O), "var(--OTH)", `ఏకగ్రీవం ${nf(A.uO)}`], ["తేలినవి · Declared", nf(A.K + A.Y + A.O), "", `of ${nf(A.t)} పంచాయతీలు`]])
       + `<div class="lb-list">${hd}${body}<div class="lb-row lb-sum" style="--cols:${cols}"><span class="lb-name"><b>మొత్తం · Total</b></span><span class="lb-n5" style="color:var(--TDP)">${nf(A.K)}</span><span class="lb-n5" style="color:var(--YSRCP)">${nf(A.Y)}</span><span class="lb-n5" style="color:var(--OTH)">${nf(A.O)}</span><span class="lb-tot">${nf(A.u)}</span><span class="lb-tot">${nf(A.K + A.Y + A.O)}<small>/${nf(A.t)}</small></span></div></div>
       <p class="lb-note">గ్రామ పంచాయతీ సర్పంచ్ ఫలితాలు · ఏకగ్రీవాలు కూడా లెక్కలో ఉన్నాయి. Gram panchayat (Sarpanch) results by polling phase; unanimous seats are included in the party counts.</p>`;
@@ -56,6 +57,7 @@
   }
 
   // ---------- page ----------
+  let P3 = null;
   const st = { tab: "gp" };
   function draw() {
     const tabs = [["gp", "పంచాయతీలు", "Panchayats"], ["mptc", "ఎంపీటీసీ", "MPTC"], ["zptc", "జడ్పీటీసీ", "ZPTC"], ["mayor", "మేయర్ · కార్పొరేషన్లు", "Mayors & corporations"]];
@@ -70,6 +72,7 @@
   }
   root.addEventListener("click", (e) => { const t = e.target.closest("[data-t]"); if (t) { st.tab = t.dataset.t; draw(); } });
   const gp = fetch(`live/gp.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const p3 = fetch(`live/phase3.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   draw();
-  Promise.all([load(), gp]).then(([d, g]) => { window.LB.D = d; window.LB.ready = true; GP = g || { gp: [] }; draw(); });
+  Promise.all([load(), gp, p3]).then(([d, g, p]) => { P3 = p; window.LB.D = d; window.LB.ready = true; GP = g || { gp: [] }; draw(); });
 })();
