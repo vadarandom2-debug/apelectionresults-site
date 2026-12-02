@@ -59,7 +59,7 @@
   };
   const ORDER = ["2014", "2019", "2024", "2026"];
   let cur = null, timer = null;
-  document.getElementById("epicTime").innerHTML = ORDER.map((y) => `<button role="tab" data-ey="${y}" aria-selected="false">${y === "2026" ? '<i class="live-dot"></i>2026' : y}</button>`).join("") + `<button class="replay" data-replay aria-label="Replay the story">↻ Replay</button>`;
+  document.getElementById("epicTime").innerHTML = ORDER.map((y) => `<button role="tab" data-ey="${y}" aria-selected="false">${y === "2026" ? '2026' : y}</button>`).join("") + `<button class="replay" data-replay aria-label="Replay the story">↻ Replay</button>`;
 
   function countTo(el, n) {
     if (REDUCED) { el.textContent = n; return; }

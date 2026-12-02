@@ -113,7 +113,7 @@
   }
 
   // ---------- tabs ----------
-  const TABS = ["live", "local", "overview", "predict", "past", "assembly", "loksabha", "seats", "full"];
+  const TABS = ["live", "local", "predict", "past", "assembly", "loksabha", "seats", "full"];
   const rendered = {};
   const RENDER = { predict: () => window.renderPredictions?.(), past: renderOverview, assembly: renderAssembly, loksabha: renderLS, seats: () => { renderSeatsFilters(); renderSeats(); }, full: () => window.renderFullResults() };
   function show(tab, anchor) {
