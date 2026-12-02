@@ -33,7 +33,7 @@
   const TE = window.AP_TE || { bodies: {}, names: {}, districts: {} };
   const TYPE = { C: "Corporation", M: "Municipality", NP: "Nagar Panchayat" };
   const items = [];
-  [["local", "Local bodies 2026"], ["past", "2014 – 2024 results"], ["assembly", "Assembly results"], ["loksabha", "Lok Sabha results"], ["seats", "Find a constituency"], ["full", "Full results table"]]
+  [["about", "About us"], ["local", "Local bodies 2026"], ["past", "2014 – 2024 results"], ["assembly", "Assembly results"], ["loksabha", "Lok Sabha results"], ["seats", "Find a constituency"], ["full", "Full results table"]]
     .forEach(([k, l]) => items.push({ g: "Go to", t: l, s: "", k: l, go: () => (location.hash = "#/" + k) }));
   (window.AP_BODIES || []).forEach((b) => items.push({ g: "2026 · Municipal bodies", t: b.name, te: TE.bodies[b.id], s: `${TYPE[b.type]} · ${b.district}`, k: [b.name, TE.bodies[b.id], b.district, TE.districts[b.district]].join(" "), open: { id: b.id } }));
   (window.GE_AC || []).forEach((a) => items.push({ g: "Assembly constituencies", t: a.n, s: `AC ${a.no} · ${a.d} · 2024: ${a.y["2024"][1]} (${a.y["2024"][0]})`, k: [a.n, a.d, a.nd, ...["2014", "2019", "2024"].map((y) => a.y[y][1])].join(" "), open: { ac: a.no } }));
