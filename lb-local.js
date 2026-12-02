@@ -74,5 +74,6 @@
   const gp = fetch(`live/gp.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const p3 = fetch(`live/phase3.json?t=${Math.floor(Date.now() / 60000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   draw();
+  setInterval(() => { if (!window.LB.ready) return; fetch(`live/phase3.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((p) => { if (p && JSON.stringify(p) !== JSON.stringify(P3)) { P3 = p; draw(); } }).catch(() => {}); }, 60000);
   Promise.all([load(), gp, p3]).then(([d, g, p]) => { P3 = p; window.LB.D = d; window.LB.ready = true; GP = g || { gp: [] }; draw(); });
 })();
