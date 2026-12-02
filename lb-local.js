@@ -11,6 +11,18 @@
   const strip = (items) => `<div class="lb-sumstrip">${items.map(([t, v, c, s]) => `<div><small>${t}</small><b${c ? ` style="color:${c}"` : ""}>${v}</b>${s ? `<i>${s}</i>` : ""}</div>`).join("")}</div>`;
   let GP = null;
 
+  // with / without unanimous, party-wise (phases 1+2 final, phase 3 live; unanimous totals across all phases)
+  function uSplit() {
+    const p3 = P3 || { TDP: 0, JSP: 0, BJP: 0, YSRCP: 0, OTH: 0 };
+    const W = { TDP: 2329 + 2945 + p3.TDP, JSP: 189 + 311 + p3.JSP, BJP: 25 + 35 + p3.BJP, YSRCP: 1111 + 1329 + p3.YSRCP, O: 295 + 349 + p3.OTH };
+    const U = { TDP: 823, JSP: 17, BJP: 22, YSRCP: 32, O: 18 };
+    const cols = "minmax(0,1.2fr) repeat(3,minmax(0,.8fr))";
+    const k = (o) => o.TDP + o.JSP + o.BJP, tot = (o) => k(o) + o.YSRCP + o.O;
+    const row = (n, p, b) => { const w = W[p] ?? k(W), u = U[p] ?? k(U); return `<div class="lb-row${b ? " lb-sum" : ""}" style="--cols:${cols}"><span class="lb-name"><b>${n}</b></span><span class="lb-tot">${nf(w)}</span><span class="lb-tot">${nf(u)}</span><span class="lb-tot">${nf(w - u)}</span></div>`; };
+    const T = { w: tot(W), u: tot(U) };
+    return `<h3 class="lb-h">ఏకగ్రీవాలతో · లేకుండా · With / without unanimous</h3><div class="lb-list"><div class="lb-row lb-hd" style="--cols:${cols}"><span>పార్టీ · Party</span><span class="lb-tot">ఏకగ్రీవాలతో</span><span class="lb-tot">ఏకగ్రీవాలు</span><span class="lb-tot">లేకుండా</span></div>${row("కూటమి · Kutami", null, 1)}${row("&nbsp;&nbsp;టీడీపీ · TDP", "TDP")}${row("&nbsp;&nbsp;జనసేన · JSP", "JSP")}${row("&nbsp;&nbsp;బీజేపీ · BJP", "BJP")}${row("వైసీపీ · YSRCP", "YSRCP")}${row("ఇతరులు · Others", "O")}<div class="lb-row lb-sum" style="--cols:${cols}"><span class="lb-name"><b>మొత్తం · Total</b></span><span class="lb-tot">${nf(T.w)}</span><span class="lb-tot">${nf(T.u)}</span><span class="lb-tot">${nf(T.w - T.u)}</span></div></div>`;
+  }
+
   // ---------- gram panchayats, by phase ----------
   function panchayats() {
     if (!GP) return `<p class="lb-empty">లోడ్ అవుతోంది… · Loading…</p>`;
@@ -29,6 +41,7 @@
     const body = PH.map(([n, te, en, d]) => row(te, `${en} · ${d}${n === 3 ? (P3 ? " · కౌంటింగ్ జరుగుతోంది · counting live" : " · పోలింగ్ జరగాల్సి ఉంది · polling pending") : ""}`, S[n])).join("");
     return strip([["కూటమి · Kutami", nf(A.K), "var(--TDP)", `ఏకగ్రీవం ${nf(A.uK)}`], ["వైసీపీ · YSRCP", nf(A.Y), "var(--YSRCP)", `ఏకగ్రీవం ${nf(A.uY)}`], ["ఇతరులు · Others", nf(A.O), "var(--OTH)", `ఏకగ్రీవం ${nf(A.uO)}`], ["తేలినవి · Declared", nf(A.K + A.Y + A.O), "", `of ${nf(A.t)} పంచాయతీలు`]])
       + `<div class="lb-list">${hd}${body}<div class="lb-row lb-sum" style="--cols:${cols}"><span class="lb-name"><b>మొత్తం · Total</b></span><span class="lb-n5" style="color:var(--TDP)">${nf(A.K)}</span><span class="lb-n5" style="color:var(--YSRCP)">${nf(A.Y)}</span><span class="lb-n5" style="color:var(--OTH)">${nf(A.O)}</span><span class="lb-tot">${nf(A.u)}</span><span class="lb-tot">${nf(A.K + A.Y + A.O)}<small>/${nf(A.t)}</small></span></div></div>
+      ${uSplit()}
       <p class="lb-note">గ్రామ పంచాయతీ సర్పంచ్ ఫలితాలు · ఏకగ్రీవాలు కూడా లెక్కలో ఉన్నాయి. Gram panchayat (Sarpanch) results by polling phase; unanimous seats are included in the party counts.</p>`;
   }
 
